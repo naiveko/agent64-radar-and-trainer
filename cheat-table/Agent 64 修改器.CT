@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CheatTable CheatEngineTableVersion="46">
+  <CheatEntries>
+    <CheatEntry>
+      <ID>0</ID>
+      <Description>"Agent 64: Spies Never Die 修改器"</Description>
+      <GroupHeader>1</GroupHeader>
+      <CheatEntries>
+        <CheatEntry>
+          <ID>1</ID>
+          <Description>"玩家状态"</Description>
+          <GroupHeader>1</GroupHeader>
+          <CheatEntries>
+            <CheatEntry>
+              <ID>2</ID>
+              <Description>"当前血量"</Description>
+              <VariableType>Float</VariableType>
+              <Address>"GameAssembly.dll"+2AF1FF0</Address>
+              <Offsets>
+                <Offset>A4</Offset>
+                <Offset>D8</Offset>
+                <Offset>20</Offset>
+                <Offset>C78</Offset>
+              </Offsets>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>3</ID>
+              <Description>"血量上限"</Description>
+              <VariableType>Float</VariableType>
+              <Address>"GameAssembly.dll"+2AF1FF0</Address>
+              <Offsets>
+                <Offset>A8</Offset>
+                <Offset>D8</Offset>
+                <Offset>20</Offset>
+                <Offset>C78</Offset>
+              </Offsets>
+            </CheatEntry>
+          </CheatEntries>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>4</ID>
+          <Description>"弹药数量（4 字节整数，字典 entries[下标]）"</Description>
+          <GroupHeader>1</GroupHeader>
+          <CheatEntries>
+            <CheatEntry>
+              <ID>5</ID>
+              <Description>"标准弹 Type_rounds"</Description>
+              <VariableType>4 Bytes</VariableType>
+              <Address>"GameAssembly.dll"+2AF1FF0</Address>
+              <Offsets>
+                <Offset>3C</Offset>
+                <Offset>18</Offset>
+                <Offset>48</Offset>
+                <Offset>20</Offset>
+                <Offset>C78</Offset>
+              </Offsets>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>6</ID>
+              <Description>"马格南弹 Magnum_rounds"</Description>
+              <VariableType>4 Bytes</VariableType>
+              <Address>"GameAssembly.dll"+2AF1FF0</Address>
+              <Offsets>
+                <Offset>4C</Offset>
+                <Offset>18</Offset>
+                <Offset>48</Offset>
+                <Offset>20</Offset>
+                <Offset>C78</Offset>
+              </Offsets>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>7</ID>
+              <Description>"高速弹 Fast_rounds"</Description>
+              <VariableType>4 Bytes</VariableType>
+              <Address>"GameAssembly.dll"+2AF1FF0</Address>
+              <Offsets>
+                <Offset>5C</Offset>
+                <Offset>18</Offset>
+                <Offset>48</Offset>
+                <Offset>20</Offset>
+                <Offset>C78</Offset>
+              </Offsets>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>8</ID>
+              <Description>"霰弹 Shells"</Description>
+              <VariableType>4 Bytes</VariableType>
+              <Address>"GameAssembly.dll"+2AF1FF0</Address>
+              <Offsets>
+                <Offset>6C</Offset>
+                <Offset>18</Offset>
+                <Offset>48</Offset>
+                <Offset>20</Offset>
+                <Offset>C78</Offset>
+              </Offsets>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>9</ID>
+              <Description>"R7 弹 R7_rounds"</Description>
+              <VariableType>4 Bytes</VariableType>
+              <Address>"GameAssembly.dll"+2AF1FF0</Address>
+              <Offsets>
+                <Offset>7C</Offset>
+                <Offset>18</Offset>
+                <Offset>48</Offset>
+                <Offset>20</Offset>
+                <Offset>C78</Offset>
+              </Offsets>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>10</ID>
+              <Description>"火箭弹 Rockets"</Description>
+              <VariableType>4 Bytes</VariableType>
+              <Address>"GameAssembly.dll"+2AF1FF0</Address>
+              <Offsets>
+                <Offset>8C</Offset>
+                <Offset>18</Offset>
+                <Offset>48</Offset>
+                <Offset>20</Offset>
+                <Offset>C78</Offset>
+              </Offsets>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>11</ID>
+              <Description>"等离子弹 Plasma_rounds"</Description>
+              <VariableType>4 Bytes</VariableType>
+              <Address>"GameAssembly.dll"+2AF1FF0</Address>
+              <Offsets>
+                <Offset>9C</Offset>
+                <Offset>18</Offset>
+                <Offset>48</Offset>
+                <Offset>20</Offset>
+                <Offset>C78</Offset>
+              </Offsets>
+            </CheatEntry>
+          </CheatEntries>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>12</ID>
+          <Description>"一键脚本"</Description>
+          <GroupHeader>1</GroupHeader>
+          <CheatEntries>
+            <CheatEntry>
+              <ID>13</ID>
+              <Description>"★ 无限血量（锁定）"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>[ENABLE]
+{$lua}
+if syntaxcheck then return end
+if getOpenedProcessID() == 0 then
+  if not openProcess("Agent 64 Spies Never Die.exe") then error("未找到游戏进程 Agent 64 Spies Never Die.exe") end
+end
+local al = getAddressList()
+local hp = al.getMemoryRecordByDescription("当前血量")
+if hp == nil then error("找不到记录：当前血量") end
+local a = hp.CurrentAddress
+if a == 0 then error("指针链未解析（请先进入关卡）") end
+local v = readFloat(a)
+if v == nil or v ~= v or v &lt; 0 or v &gt; 100000 then error("血量值异常：" .. tostring(v)) end
+local mx = 25
+local maxrec = al.getMemoryRecordByDescription("血量上限")
+if maxrec ~= nil then
+  local m = readFloat(maxrec.CurrentAddress)
+  if m ~= nil and m == m and m &gt; 0 and m &lt; 100000 then mx = m end
+end
+writeFloat(a, mx)
+hp.Active = true
+{$asm}
+[DISABLE]
+{$lua}
+if syntaxcheck then return end
+local al = getAddressList()
+local hp = al.getMemoryRecordByDescription("当前血量")
+if hp ~= nil then hp.Active = false end
+{$asm}
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>14</ID>
+              <Description>"★ 弹药全满（999）"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>[ENABLE]
+{$lua}
+if syntaxcheck then return end
+if getOpenedProcessID() == 0 then
+  if not openProcess("Agent 64 Spies Never Die.exe") then error("未找到游戏进程 Agent 64 Spies Never Die.exe") end
+end
+local m = getAddress("GameAssembly.dll")
+if m == nil or m == 0 then error("未加载 GameAssembly.dll，请先进入关卡") end
+local p0 = readPointer(m + 0x2AF1FF0)
+if p0 == nil or p0 == 0 then error("基址槽为空，请先进入关卡") end
+local agent = readPointer(readPointer(p0 + 0xC78) + 0x20)
+if agent == nil or agent == 0 then error("Agent 为空，请先进入关卡") end
+local dict = readPointer(agent + 0x48)
+if dict == nil or dict == 0 then error("弹药字典为空") end
+local entries = readPointer(dict + 0x18)
+local count = readInteger(dict + 0x20)
+if entries == nil or entries == 0 or count == nil or count &lt;= 0 or count &gt; 64 then error("弹药字典异常 count=" .. tostring(count)) end
+local n = 0
+for i = 0, count - 1 do
+  local base = entries + 0x20 + i * 16
+  local key = readInteger(base + 8)
+  if key ~= nil and key ~= 0 then
+    writeInteger(base + 12, 999)
+    n = n + 1
+  end
+end
+if n == 0 then error("未找到任何弹药条目") end
+{$asm}
+[DISABLE]
+{$asm}
+</AssemblerScript>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>15</ID>
+              <Description>"★ 消耗品补满（99）"</Description>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>[ENABLE]
+{$lua}
+if syntaxcheck then return end
+if getOpenedProcessID() == 0 then
+  if not openProcess("Agent 64 Spies Never Die.exe") then error("未找到游戏进程 Agent 64 Spies Never Die.exe") end
+end
+local m = getAddress("GameAssembly.dll")
+if m == nil or m == 0 then error("未加载 GameAssembly.dll，请先进入关卡") end
+local p0 = readPointer(m + 0x2AF1FF0)
+if p0 == nil or p0 == 0 then error("基址槽为空，请先进入关卡") end
+local agent = readPointer(readPointer(p0 + 0xC78) + 0x20)
+if agent == nil or agent == 0 then error("Agent 为空，请先进入关卡") end
+local dict = readPointer(agent + 0x38)
+if dict == nil or dict == 0 then error("物品字典为空") end
+local entries = readPointer(dict + 0x18)
+local count = readInteger(dict + 0x20)
+if entries == nil or entries == 0 or count == nil or count &lt;= 0 or count &gt; 64 then error("物品字典异常 count=" .. tostring(count)) end
+local n = 0
+for i = 0, count - 1 do
+  local base = entries + 0x20 + i * 16
+  local key = readInteger(base + 8)
+  if key ~= nil then
+    writeInteger(base + 12, 99)
+    n = n + 1
+  end
+end
+if n == 0 then error("未找到任何物品条目") end
+{$asm}
+[DISABLE]
+{$asm}
+</AssemblerScript>
+            </CheatEntry>
+          </CheatEntries>
+        </CheatEntry>
+      </CheatEntries>
+    </CheatEntry>
+  </CheatEntries>
+  <UserdefinedSymbols/>
+</CheatTable>
